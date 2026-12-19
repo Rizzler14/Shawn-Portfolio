@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="pfsRingGlow" gradientUnits="userSpaceOnUse" cx="1152" cy="500" r="300">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="1152" cy="500" r="300" fill="url(#pfsRingGlow)"/>
+  <g fill="none" stroke="#00D4FF">
+    <circle cx="1152" cy="500" r="140" stroke-width="1.5" stroke-opacity="0.28"/>
+    <circle cx="1152" cy="500" r="240" stroke-width="1.5" stroke-opacity="0.22"/>
+    <circle cx="1152" cy="500" r="340" stroke-width="1.2" stroke-opacity="0.16"/>
+    <circle cx="1152" cy="500" r="430" stroke-width="1" stroke-opacity="0.10"/>
+  </g>
+  <g stroke="#00D4FF" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="1582" y1="500" x2="1598" y2="500"/>
+    <line x1="1524" y1="715" x2="1538" y2="723"/>
+    <line x1="1367" y1="872" x2="1375" y2="886"/>
+    <line x1="1152" y1="930" x2="1152" y2="946"/>
+    <line x1="937" y1="872" x2="929" y2="886"/>
+    <line x1="780" y1="715" x2="766" y2="723"/>
+    <line x1="722" y1="500" x2="706" y2="500"/>
+    <line x1="780" y1="285" x2="766" y2="277"/>
+    <line x1="937" y1="128" x2="929" y2="114"/>
+    <line x1="1152" y1="70" x2="1152" y2="54"/>
+    <line x1="1367" y1="128" x2="1375" y2="114"/>
+    <line x1="1524" y1="285" x2="1538" y2="277"/>
+  </g>
+  <g stroke="#00D4FF" stroke-opacity="0.08" stroke-width="1">
+    <line x1="1152" y1="160" x2="1152" y2="840"/>
+    <line x1="820" y1="500" x2="1484" y2="500"/>
+  </g>
+</svg>

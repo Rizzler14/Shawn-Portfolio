@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="pfsSweepGrad" gradientUnits="userSpaceOnUse" cx="1152" cy="500" r="420">
+      <stop offset="0%" stop-color="#33DDFF" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#33DDFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#33DDFF" stop-opacity="0.30"/>
+    </radialGradient>
+  </defs>
+  <path d="M1152 500 L1572 500 A420 420 0 0 1 1474 770 Z" fill="url(#pfsSweepGrad)"/>
+  <line x1="1152" y1="500" x2="1572" y2="500" stroke="#33DDFF" stroke-opacity="0.16" stroke-width="10" stroke-linecap="round"/>
+  <line x1="1152" y1="500" x2="1572" y2="500" stroke="#33DDFF" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
