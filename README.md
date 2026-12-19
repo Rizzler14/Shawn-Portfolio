@@ -4,7 +4,7 @@
 
 A dark, futuristic single-page portfolio built with vanilla HTML, Tailwind CSS (Play CDN), and vanilla JavaScript. Deployed to GitHub Pages.
 
-**Live:** https://heavydirtysoul123.github.io/Shawn-Portfolio/
+**Live:** https://rizzler14.github.io/Shawn-Portfolio/
 
 ## Highlights
 
@@ -92,11 +92,13 @@ python -m http.server 8000
 
 ## Deploy
 
-The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` and publishes the repository root to GitHub Pages via `peaceiris/actions-gh-pages`.
+The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` and publishes the repository root to the `gh-pages` branch via `peaceiris/actions-gh-pages`. GitHub Pages serves that branch.
 
 1. Commit and push to `main`.
 2. Confirm the **Deploy Static Portfolio to GitHub Pages** action passes.
-3. Live site: https://heavydirtysoul123.github.io/Shawn-Portfolio/
+3. Live site: https://rizzler14.github.io/Shawn-Portfolio/
+
+> The repository was renamed from `heavydirtysoul123` to `Rizzler14`; the old `heavydirtysoul123.github.io` Pages URL no longer resolves, so canonical site URLs use `rizzler14.github.io`.
 
 ## Before Going Live
 
