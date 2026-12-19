@@ -2,7 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Steven Shawn Flores D. | IT Programmer & Web Developer</title>
 <meta name="description" content="Portfolio of Steven Shawn Flores D. — an IT Programmer & Web Developer based in Sanjuan City, Philippines. Building reliable systems for airport ground support operations at PAGSS.">
 <meta name="keywords" content="Laravel Developer, PHP Developer, Web Developer, Philippines, PAGSS, Vue.js, CodeIgniter, Cavite State University">
@@ -27,7 +28,7 @@
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
 <!-- Devicon (tech icons) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -66,8 +67,18 @@ tailwind.config = {
 <style>
 /* ----- BASE ----- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: 'Inter', system-ui, sans-serif; background: #0A0E1A; color: #F0F4FF; overflow-x: hidden; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body { font-family: 'Inter', system-ui, sans-serif; background: #0A0E1A; color: #F0F4FF; min-height: 100vh; }
+body.menu-open, html.menu-open { overflow: hidden; }
+a, button, input, textarea, select { touch-action: manipulation; }
+:focus-visible { outline: 2px solid #00D4FF; outline-offset: 3px; }
 ::selection { background: rgba(0,212,255,0.3); color: #fff; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #0A0E1A; }
@@ -120,7 +131,48 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #0A0E1A; color: 
 }
 
 /* ----- HERO ----- */
-.hero-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; padding: 2rem; }
+.hero-section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
+  padding: calc(6rem + env(safe-area-inset-top)) 0 5rem;
+}
+/* Scroll cue: only when the hero truly fits (desktop + tall viewport) */
+@media (max-height: 739px) { .hero-scroll-hint { display: none !important; } }
+.site-nav { padding-top: env(safe-area-inset-top); }
+
+/* Pill kicker above the hero name */
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(8,12,20,0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(234,241,255,0.85);
+  margin-bottom: 1.1rem;
+}
+.hero-kicker-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #3ddc84;
+  box-shadow: 0 0 10px rgba(61,220,132,0.8);
+}
+.hero-kicker-label { color: #eaf1ff; }
+.hero-kicker-mono { color: rgba(0,212,255,0.8); letter-spacing: 0.08em; text-transform: none; }
+
+/* Display type: hero name + section headlines */
+.hero-section h1,
+#about h2, #skills h2, #projects h2, #experience h2, #education h2, #contact h2 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+/* Section headlines: display-caps like the reference */
+#about h2, #skills h2, #projects h2, #experience h2, #education h2, #contact h2 {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-shadow: 0 0 34px rgba(190,225,255,0.10);
+}
 
 /* ----- TYPEWRITER ----- */
 .typewriter-cursor::after {
@@ -172,6 +224,29 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #0A0E1A; color: 
 .reveal-left.active { opacity: 1; transform: translateX(0); }
 .reveal-right { opacity: 0; transform: translateX(30px); transition: all 0.7s ease; }
 .reveal-right.active { opacity: 1; transform: translateX(0); }
+/* Below 1260px the 1200px container sits too close to the viewport edge for a
+   sideways slide, so reveal vertically instead (prevents horizontal overflow). */
+@media (max-width: 1259px) {
+  .reveal-left, .reveal-right { transform: translateY(24px); }
+  .reveal-left.active, .reveal-right.active { transform: translateY(0); }
+}
+
+/* ----- ABOUT GENTLE REVEAL (prefix: abr) — remove this block to undo ----- */
+.abr-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s cubic-bezier(0.22, 0.9, 0.30, 1),
+              transform 0.9s cubic-bezier(0.22, 0.9, 0.30, 1);
+  will-change: opacity, transform;
+}
+.abr-item.abr-in {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .abr-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
 
 /* ----- FORM ----- */
 .form-input {
@@ -179,10 +254,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #0A0E1A; color: 
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 10px;
-  color: #F0F4FF; font-size: 0.95rem;
+  color: #F0F4FF; font-size: 1rem; /* >=16px so iOS Safari does not zoom on focus */
   transition: all 0.3s ease;
   outline: none;
   font-family: 'Inter', system-ui, sans-serif;
+  -webkit-appearance: none; appearance: none;
 }
 .form-input:focus { border-color: #00D4FF; box-shadow: 0 0 0 3px rgba(0,212,255,0.15); }
 .form-input::placeholder { color: rgba(255,255,255,0.3); }
@@ -192,7 +268,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
   padding: 0.75rem 1.75rem;
-  border-radius: 10px;
+  border-radius: 999px;
   font-weight: 600; font-size: 0.95rem;
   transition: all 0.3s ease;
   cursor: pointer;
@@ -218,17 +294,23 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 /* ----- SECTION LABEL ----- */
 .section-label {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
-  color: #00D4FF;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: #9fe9ff;
   text-transform: uppercase;
-  display: inline-flex; align-items: center; gap: 0.75rem;
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.36rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0,212,255,0.18);
+  background: rgba(0,212,255,0.05);
 }
 .section-label::before {
   content: '';
   display: inline-block;
-  width: 24px; height: 1px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
   background: #00D4FF;
+  box-shadow: 0 0 10px rgba(0,212,255,0.8);
 }
 
 /* ----- NAV ----- */
@@ -307,7 +389,9 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 
 /* ----- BACK TO TOP ----- */
 .back-to-top {
-  position: fixed; bottom: 2rem; right: 2rem;
+  position: fixed;
+  bottom: calc(2rem + env(safe-area-inset-bottom));
+  right: calc(2rem + env(safe-area-inset-right));
   width: 44px; height: 44px;
   border-radius: 50%;
   background: rgba(255,255,255,0.06);
@@ -318,7 +402,15 @@ textarea.form-input { resize: vertical; min-height: 120px; }
   opacity: 0; visibility: hidden;
   transition: all 0.3s ease;
   z-index: 50;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
+}
+@media (max-width: 480px) {
+  .back-to-top {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    right: calc(1rem + env(safe-area-inset-right));
+    width: 40px; height: 40px;
+  }
 }
 .back-to-top.visible { opacity: 1; visibility: visible; }
 .back-to-top:hover { background: #00D4FF; color: #0A0E1A; transform: translateY(-3px); box-shadow: 0 0 30px rgba(0,212,255,0.3); }
@@ -357,6 +449,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 .social-link {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
@@ -374,27 +467,748 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 .mobile-menu {
   position: fixed; inset: 0;
   background: rgba(10,14,26,0.97);
+  -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   z-index: 40;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2rem;
+  gap: clamp(0.9rem, 3vh, 2rem);
+  padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   opacity: 0; visibility: hidden;
-  transition: all 0.4s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 .mobile-menu.open { opacity: 1; visibility: visible; }
-.mobile-menu button {
-  font-size: 1.5rem; color: rgba(255,255,255,0.8);
+.mobile-menu button, .mobile-menu a {
+  font-size: clamp(1.15rem, 5.5vw, 1.5rem); color: rgba(255,255,255,0.8);
   text-decoration: none; transition: color 0.3s;
   background: none; border: none; font-family: inherit; cursor: pointer;
+  flex: none;
+  line-height: 1.3;
 }
-.mobile-menu button:hover { color: #00D4FF; }
+.mobile-menu button:hover, .mobile-menu a:hover { color: #00D4FF; }
+.mobile-menu .mobile-resume {
+  color: #00D4FF; border: 1px solid rgba(0,212,255,0.35);
+  border-radius: 999px; padding: 0.4rem 1.2rem; font-size: clamp(1rem, 4.5vw, 1.15rem);
+  font-family: 'JetBrains Mono', monospace;
+}
+@media (max-height: 620px) {
+  .mobile-menu { justify-content: flex-start; gap: 0.6rem; padding-top: calc(3.5rem + env(safe-area-inset-top)); }
+  .mobile-menu button, .mobile-menu a { font-size: 1.05rem; }
+  .mobile-menu .mobile-resume { padding: 0.25rem 1rem; }
+  .mobile-menu .mobile-close { margin-top: 0.35rem; }
+}
 
 /* ----- UTILITY ----- */
-.container-wide { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+.container-wide {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-right));
+}
 .section-py { padding: 5rem 0; }
+
+/* ----- ABOUT: one full screen so the next section never peeks ----- */
+.about-section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-top: calc(6rem + env(safe-area-inset-top));
+  padding-bottom: clamp(2.5rem, 6vh, 5rem);
+}
+.about-section > .container-wide { width: 100%; }
+.about-section::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(55% 60% at 30% 46%, rgba(0,212,255,0.09), transparent 70%),
+    radial-gradient(42% 42% at 80% 58%, rgba(90,150,255,0.05), transparent 72%);
+}
+
+/* ----- HERO CTAs: full-width stack on phones ----- */
+@media (max-width: 640px) {
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+}
+/* Kicker pill: tighten on narrow phones so it stays on one line */
+@media (max-width: 420px) {
+  .hero-kicker { font-size: 0.6rem; letter-spacing: 0.1em; gap: 0.45rem; padding: 0.4rem 0.7rem; }
+  .hero-kicker-mono { letter-spacing: 0.04em; }
+}
+@media (max-width: 340px) {
+  .hero-kicker-mono { display: none; }
+}
+
+/* ===== HERO PARALLAX FOCUS SCENE (prefix: pfs) — remove this block to undo ===== */
+.pfs-scene {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden; pointer-events: none;
+}
+/* General ambient video background (fixed behind every section) */
+.site-bg {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 72% 38%, rgba(0,212,255,0.10), transparent 55%),
+    linear-gradient(160deg, #08111c, #05070d);
+}
+.site-bg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: saturate(1.15) contrast(1.05) brightness(0.9);
+}
+.site-bg-scrim {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5,7,13,0.52), rgba(5,7,13,0.44) 55%, rgba(5,7,13,0.60)),
+    radial-gradient(120% 100% at 50% 42%, rgba(5,7,13,0.16), rgba(5,7,13,0.78));
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bg-video { display: none; }
+}
+.pfs-scene::after {
+  content: ''; position: absolute; inset: 0; z-index: 99; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10,14,26,0.72) 0%, rgba(10,14,26,0.28) 34%, rgba(10,14,26,0) 58%),
+    radial-gradient(150% 120% at 72% 50%, rgba(10,14,26,0) 60%, rgba(10,14,26,0.32) 100%);
+}
+.pfs-layer {
+  position: absolute; inset: -8%;
+  transform: translate3d(0,0,0);
+  will-change: transform, filter;
+  filter: blur(0px);
+  transition: filter 0.45s ease;
+  backface-visibility: hidden;
+}
+.pfs-layer img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+  pointer-events: none;
+  user-select: none; -webkit-user-drag: none;
+}
+.pfs-sweep-img {
+  transform-origin: 72% 50%;
+  will-change: transform;
+  animation: pfsSweep 7s linear infinite;
+  animation-play-state: paused;
+}
+.pfs-scene.pfs-active .pfs-sweep-img { animation-play-state: running; }
+@keyframes pfsSweep { to { transform: rotate(360deg); } }
+.pfs-scene.pfs-has-focus .pfs-layer { filter: blur(5px); }
+.pfs-scene.pfs-has-focus .pfs-layer.pfs-focused { filter: blur(0px); }
+@media (prefers-reduced-motion: reduce) {
+  .pfs-layer { transition: none; filter: none !important; }
+  .pfs-sweep-img { animation: none; }
+  .pfs-scene::after { display: none; }
+}
+
+/* ===== SKILLS PINNED SCROLL STORY (prefix: pss) — remove this block to undo ===== */
+.pss-section { padding: 0; }
+.pss-track {
+  position: relative;
+  height: calc(100vh + 400vh);      /* ~4 screens of pinned scrolling */
+  height: calc(100svh + 400svh);
+}
+.pss-stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pss-vignette {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(120% 100% at 50% 55%, rgba(10,14,26,0.05) 0%, rgba(10,14,26,0.38) 72%, rgba(10,14,26,0.72) 100%),
+    linear-gradient(90deg, rgba(10,14,26,0.62) 0%, rgba(10,14,26,0.10) 46%, rgba(10,14,26,0.38) 100%);
+}
+.pss-head {
+  position: absolute; z-index: 5;
+  top: calc(clamp(6rem, 11vh, 8rem) + env(safe-area-inset-top));
+  left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem), env(safe-area-inset-left));
+  max-width: 30rem;
+}
+.pss-ribbon {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; height: 100%; pointer-events: none;
+}
+.pss-ribbon-base {
+  fill: none; stroke: rgba(0,212,255,0.16); stroke-width: 2;
+  stroke-dasharray: 4 14;
+  animation: pssFlow 1.6s linear infinite;
+  animation-play-state: paused;
+}
+.pss-stage.pss-live .pss-ribbon-base { animation-play-state: running; }
+@keyframes pssFlow { to { stroke-dashoffset: -36; } }
+.pss-ribbon-draw {
+  fill: none; stroke: #00D4FF; stroke-width: 2.5; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(0,212,255,0.55));
+}
+.pss-plane {
+  position: absolute; z-index: 6; width: 36px; height: 36px;
+  left: 0; top: 0; transform: translate(-50%,-50%);
+  filter: drop-shadow(0 0 12px rgba(0,212,255,0.75));
+  will-change: left, top, transform;
+}
+.pss-plane svg { display: block; width: 100%; height: 100%; }
+.pss-stops { position: absolute; inset: 0; z-index: 4; margin: 0; padding: 0; list-style: none; }
+.pss-stop { position: absolute; width: 0; height: 0; --ty: calc(-100% - 14px); }
+.pss-stop--below { --ty: 16px; }
+.pss-stop::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: #00D4FF;
+  box-shadow: 0 0 0 4px rgba(0,212,255,0.14), 0 0 14px rgba(0,212,255,0.65);
+}
+.pss-stop-card {
+  position: absolute; left: 0; top: 0;
+  width: 232px;
+  transform: translate(calc(-50% + var(--card-shift, 0px)), var(--ty)) scale(var(--s, 1));
+  opacity: var(--o, 1);
+  transition: opacity .25s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  padding: 10px 14px 11px;
+  border-radius: 12px;
+  background: rgba(8,12,22,0.72);
+  border: 1px solid rgba(0,212,255,0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+.pss-stop.is-active .pss-stop-card {
+  border-color: rgba(0,212,255,0.55);
+  box-shadow: 0 12px 40px rgba(0,212,255,0.16), 0 10px 30px rgba(0,0,0,0.35);
+}
+.pss-stop-num {
+  display: inline-block; font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: .08em; color: #00D4FF; margin-bottom: 2px;
+}
+.pss-stop-title { display: block; font-weight: 700; font-size: 15px; color: #F0F4FF; line-height: 1.2; }
+.pss-stop-tools {
+  display: block; margin-top: 5px; font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; line-height: 1.5; color: rgba(240,244,255,0.55);
+}
+.pss-meter {
+  position: absolute; z-index: 5;
+  left: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem), env(safe-area-inset-left));
+  bottom: calc(clamp(1.5rem, 5vh, 3rem) + env(safe-area-inset-bottom));
+  display: flex; align-items: baseline; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 10px 16px 13px;
+  border-radius: 12px;
+  background: rgba(8,12,22,0.60);
+  border: 1px solid rgba(0,212,255,0.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.pss-meter-nums { display: inline-flex; align-items: baseline; }
+.pss-meter-count { font-size: 1.9rem; font-weight: 700; color: #00D4FF; line-height: 1; }
+.pss-meter-total { font-size: .95rem; color: rgba(240,244,255,0.45); }
+.pss-meter-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(240,244,255,0.7); }
+.pss-meter-track {
+  position: absolute; left: 14px; right: 14px; bottom: 7px; height: 2px;
+  background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden;
+}
+.pss-meter-fill {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, #00A8CC, #00D4FF, #33DDFF);
+  transform: scaleX(0); transform-origin: left center;
+}
+@media (max-width: 767px) {
+  .pss-stop-card { width: min(86vw, 320px); padding: 10px 14px 11px; }
+  .pss-stop-title { font-size: 15px; }
+  .pss-stop-tools { font-size: 10px; line-height: 1.45; }
+  .pss-head {
+    top: calc(5.5rem + env(safe-area-inset-top));
+    left: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left));
+    max-width: 80vw;
+  }
+  .pss-meter { left: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left)); padding: 8px 12px 11px; }
+  .pss-meter-count { font-size: 1.5rem; }
+  .pss-meter-label { display: none; }
+}
+/* Short desktop windows: compact header so the path cards never collide with it */
+@media (min-width: 981px) and (min-height: 541px) and (max-height: 740px) {
+  .pss-head { top: calc(5rem + env(safe-area-inset-top)); }
+  .pss-head p { display: none; }
+  .pss-meter { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  /* Top-right waypoint sits too close to the fixed nav — show its card below the dot */
+  .pss-stop[data-i="5"] { --ty: 16px; }
+  /* Let the plane pass behind the cards so it never covers card text */
+  .pss-plane { z-index: 3; }
+}
+/* Static fallback: reduced motion, landscape phones, and narrow short tablets */
+@media (prefers-reduced-motion: reduce), (max-height: 540px), (min-width: 768px) and (max-width: 980px) and (max-height: 900px) {
+  .pss-track { height: auto; }
+  .pss-stage {
+    position: relative; height: auto; min-height: 0; overflow: visible;
+    padding: calc(5.5rem + env(safe-area-inset-top)) 0 3rem;
+  }
+  .pss-ribbon, .pss-plane { display: none; }
+  .pss-head {
+    position: relative; top: auto; left: auto; z-index: 3;
+    margin: 0 auto 2rem; max-width: 1200px; padding: 0 max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left));
+  }
+  .pss-stops { position: relative; inset: auto; z-index: 3; display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left)); }
+  .pss-stop { position: static !important; left: auto !important; top: auto !important; width: auto; height: auto; }
+  .pss-stop::before { display: none; }
+  .pss-stop-card { position: static; display: block; transform: none !important; opacity: 1 !important; width: auto; max-width: none; }
+  .pss-meter {
+    position: relative; left: auto; bottom: auto; transform: none; z-index: 3;
+    width: max-content; max-width: calc(100% - 2rem); margin: 2rem auto 0;
+  }
+}
+
+/* ===== HERO NAME 3D CURSOR TILT (prefix: name3d) — remove this block to undo ===== */
+.name3d { perspective: 900px; }
+.name3d-inner {
+  display: block;
+  transform-style: preserve-3d;
+  transform: translate3d(0,0,0) rotateX(0deg) rotateY(0deg);
+  will-change: transform;
+}
+.name3d .name3d-white {
+  color: #f5f9ff;
+  text-shadow:
+    0 0 46px rgba(210,235,255,0.12),
+    0 -1px 0 rgba(255,255,255,0.65),
+    0 1px 0 rgba(2,6,14,0.95),
+    0 3px 0 rgba(2,6,14,0.55),
+    0 7px 16px rgba(0,0,0,0.55);
+}
+.name3d .name3d-pop {
+  display: inline-block;
+  transform: translateZ(20px);
+  color: #00D4FF;
+  text-shadow:
+    0 -1px 0 rgba(200,252,255,0.55),
+    0 1px 0 rgba(0,16,24,0.95),
+    0 3px 0 rgba(0,16,24,0.55),
+    0 8px 18px rgba(0,0,0,0.50),
+    var(--name3d-shx, 0px) var(--name3d-shy, 0px) 24px rgba(0,212,255,0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .name3d-inner { transform: none !important; }
+}
+
+/* ===== PROJECTS CARD-FAN CAROUSEL (prefix: pfc) — remove this block to undo ===== */
+.pfc-section { padding: 0; }
+.pfc-track {
+  position: relative;
+  height: calc(var(--pfc-count, 5) * 100vh);
+  height: calc(var(--pfc-count, 5) * 100svh);
+}
+.pfc-stage {
+  --pfc-vh: 100vh;
+  --pfc-ratio: 0.66;
+  --pfc-w: min(clamp(380px, 40vw, 500px), max(240px, calc((var(--pfc-vh) - 376px) / var(--pfc-ratio))));
+  --pfc-h: calc(var(--pfc-w) * var(--pfc-ratio));
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  padding: calc(clamp(5.5rem, 9vh, 7rem) + env(safe-area-inset-top)) max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem), env(safe-area-inset-right)) calc(clamp(3rem, 6vh, 4rem) + env(safe-area-inset-bottom)) max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem), env(safe-area-inset-left));
+  box-sizing: border-box;
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+@supports (height: 100svh) {
+  .pfc-stage { --pfc-vh: 100svh; }
+}
+.pfc-head { flex: none; }
+.pfc-sub { color: rgba(240,244,255,.55); font-size: .92rem; margin-top: .5rem; max-width: 34rem; }
+.pfc-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.pfc-chip {
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .02em;
+  padding: .42rem .85rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  color: rgba(240,244,255,.72);
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.12);
+  transition: all .22s ease;
+}
+.pfc-chip sup { font-size: .62em; opacity: .65; margin-left: .15em; }
+.pfc-chip:hover { color: #fff; border-color: rgba(0,212,255,.4); }
+.pfc-chip.is-active { color: #0A0E1A; background: #00D4FF; border-color: #00D4FF; }
+.pfc-chip.is-active sup { opacity: .7; }
+.pfc-topcontrols {
+  flex: none;
+  display: flex; align-items: center; justify-content: center; gap: .9rem;
+  margin: .9rem 0 .4rem;
+}
+.pfc-arrow {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.03); color: #00D4FF;
+  border: 1px solid rgba(255,255,255,.14);
+  cursor: pointer; transition: all .22s ease;
+}
+.pfc-arrow:hover:not(:disabled) { background: #00D4FF; color: #0A0E1A; border-color: #00D4FF; }
+.pfc-arrow:disabled { opacity: .28; cursor: default; }
+.pfc-counter {
+  font-family: 'JetBrains Mono', monospace; font-size: .82rem; letter-spacing: .08em;
+  color: rgba(240,244,255,.6);
+}
+.pfc-counter #pfc-cur { color: #00D4FF; font-weight: 700; }
+.pfc-sep { color: rgba(240,244,255,.3); }
+.pfc-deck {
+  position: relative; flex: 1; min-height: 0;
+  perspective: 1500px;
+  perspective-origin: 50% 45%;
+}
+.pfc-card {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--pfc-w); height: var(--pfc-h);
+  border-radius: 20px; overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 82% 0%, rgba(255,255,255,.24), transparent 55%),
+    linear-gradient(150deg, var(--a, #0b3d4d), var(--b, #00D4FF));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 30px 70px rgba(0,0,0,.55);
+  transform: translate(-50%,-50%);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  cursor: pointer;
+  backface-visibility: hidden;
+}
+.pfc-card.is-active { cursor: default; box-shadow: 0 40px 90px rgba(0,0,0,.6); }
+.pfc-card:hover { border-color: rgba(255,255,255,.34); }
+.pfc-pattern {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: .30;
+}
+.pfc-shot { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.pfc-shade {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.25) 0%, transparent 32%),
+    linear-gradient(180deg, transparent 46%, rgba(0,0,0,.62) 100%);
+}
+.pfc-num {
+  position: absolute; z-index: 3; top: 1rem; left: 1.2rem;
+  font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800; line-height: 1;
+  color: #fff; letter-spacing: -.03em;
+  text-shadow: 0 4px 24px rgba(0,0,0,.35);
+}
+.pfc-badge {
+  position: absolute; z-index: 4; top: 1.05rem; right: 1.1rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .6rem; letter-spacing: .05em;
+  padding: .25rem .6rem; border-radius: 999px;
+  color: #0A0E1A; background: rgba(255,255,255,.9);
+}
+.pfc-cardinfo {
+  position: absolute; z-index: 3; left: 1.2rem; right: 1.2rem; bottom: 1.05rem;
+}
+.pfc-title {
+  display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap;
+  font-size: clamp(1rem, 1.5vw, 1.35rem); font-weight: 700; line-height: 1.2;
+  color: #fff; margin: 0 0 .3rem;
+  text-shadow: 0 2px 18px rgba(0,0,0,.4);
+}
+.pfc-emoji { font-size: 1.05em; }
+.pfc-meta { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .04em; color: rgba(255,255,255,.8); }
+.pfc-src {
+  display: inline-block; margin-top: .35rem;
+  font-family: 'JetBrains Mono', monospace; font-size: .66rem; color: #fff;
+  text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.45);
+}
+.pfc-src:hover { border-color: #fff; }
+.pfc-note { display: block; margin-top: .35rem; font-size: .62rem; font-style: italic; color: rgba(255,255,255,.62); }
+.pfc-dots {
+  position: absolute; z-index: 8; left: 50%; bottom: calc(clamp(.9rem, 2.6vh, 1.4rem) + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex; gap: .45rem;
+}
+.pfc-dot {
+  position: relative;
+  width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.22); transition: all .22s ease;
+}
+.pfc-dot::after { content: ''; position: absolute; inset: -10px; } /* larger touch target */
+.pfc-dot.is-active { width: 20px; border-radius: 4px; background: #00D4FF; }
+@media (min-width: 768px) and (max-width: 1100px) {
+  .pfc-stage { --pfc-w: min(62vw, 520px, max(240px, calc((var(--pfc-vh) - 376px) / var(--pfc-ratio)))); }
+}
+@media (max-width: 1100px) {
+  .pfc-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .35rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pfc-chips::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 767px) {
+  .pfc-stage {
+    --pfc-ratio: 0.7;
+    --pfc-w: min(86vw, 470px, max(200px, calc((var(--pfc-vh) - 330px) / var(--pfc-ratio))));
+    padding-top: calc(5.5rem + env(safe-area-inset-top));
+    padding-left: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left));
+    padding-right: max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-right));
+    padding-bottom: calc(clamp(2rem, 6vh, 3rem) + env(safe-area-inset-bottom));
+  }
+  .pfc-sub { display: none; }
+  .pfc-topcontrols { margin-top: .75rem; }
+  .pfc-chip { padding: .5rem .9rem; }
+  .pfc-arrow { width: 44px; height: 44px; }
+}
+/* Static fallback: reduced motion and landscape phones */
+@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+  .pfc-track { height: auto; }
+  .pfc-stage {
+    position: relative; height: auto; display: block; overflow: visible;
+    padding: calc(5.5rem + env(safe-area-inset-top)) max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) max(clamp(1rem, 5vw, 1.5rem), env(safe-area-inset-left));
+  }
+  .pfc-head { max-width: 1200px; margin: 0 auto; padding: 0; }
+  .pfc-topcontrols, .pfc-dots { display: none; }
+  .pfc-deck { position: relative; inset: auto; flex: none; display: grid; gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    max-width: 1200px; margin: 2rem auto 0; padding: 0; perspective: none; }
+  .pfc-card { position: relative !important; left: auto !important; top: auto !important;
+    width: 100%; max-width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 10;
+    transform: none !important; opacity: 1 !important; filter: none !important;
+    z-index: auto !important; pointer-events: auto !important; cursor: default; will-change: auto; }
+}
+
+/* ===== DEVICE COMPATIBILITY HELPERS ===== */
+@media (max-width: 640px) {
+  .timeline { padding-left: 0.75rem; }
+  .timeline .timeline-item > .glass { margin-left: 0.5rem; padding: 1.25rem; }
+}
+.contact-link { min-width: 0; }
+.contact-link span { overflow-wrap: anywhere; word-break: break-word; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .animate-float, .animate-bounce, .particle, .stat-pill .stat-dot { animation: none !important; }
+  .glass, .btn, .social-link, .back-to-top, .pfc-chip, .pfc-arrow { transition: none !important; }
+}
+
+/* ===== ABOUT HANGING ID BADGE (prefix: ab-id) — remove this block to undo ===== */
+.ab-id-col {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+.ab-id-rig {
+  --ab-id-w: clamp(172px, 48vw, 220px);
+  --ab-id-h: calc(var(--ab-id-w) * 1.56);
+  position: relative;
+  width: calc(100% + 24px);
+  height: calc(var(--ab-id-h) + 144px);
+  margin: 0 -12px;
+  isolation: isolate;
+}
+@media (min-width: 1024px) {
+  .ab-id-col { width: clamp(330px, 33vw, 460px); }
+  .ab-id-rig { --ab-id-w: clamp(180px, 17vw, 224px); width: 100%; margin: 0; }
+}
+.ab-id-anchor {
+  position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+  width: 54px; height: 8px; border-radius: 5px; z-index: 3;
+  background: linear-gradient(180deg, #163b56, #081420);
+  border: 1px solid rgba(0,212,255,0.35);
+  box-shadow: 0 0 12px rgba(0,212,255,0.25), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.ab-id-anchor::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 8px; height: 8px; transform: translate(-50%,-50%);
+  border-radius: 50%; background: #06111d; border: 1px solid rgba(0,212,255,0.45);
+}
+.ab-id-lanyard {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none; z-index: 2;
+}
+.ab-id-lanyard path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ab-id-lanyard-shadow { stroke: rgba(0,0,0,0.55); stroke-width: 11; }
+.ab-id-lanyard-strap { stroke: #0f2a42; stroke-width: 8; }
+.ab-id-lanyard-stitch { stroke: rgba(0,212,255,0.55); stroke-width: 1.4; stroke-dasharray: 3 4; }
+
+.ab-id-badge {
+  position: absolute; left: 0; top: 0;
+  width: var(--ab-id-w); height: var(--ab-id-h);
+  transform-origin: 50% 0;
+  z-index: 4;
+  container-type: inline-size;
+  perspective: 900px;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+  border-radius: 20px;
+}
+.ab-id-badge.ab-id-dragging { cursor: grabbing; }
+.ab-id-badge:focus-visible { outline: 2px solid #00D4FF; outline-offset: 6px; }
+
+.ab-id-clip {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  width: 30px; height: 24px; z-index: 6;
+  border-radius: 7px 7px 9px 9px;
+  background: linear-gradient(180deg, #1a4560 0%, #0b2236 55%, #06111d 100%);
+  border: 1px solid rgba(0,212,255,0.5);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.ab-id-clip::before {
+  content: ''; position: absolute; left: 50%; top: 5px;
+  width: 10px; height: 10px; transform: translateX(-50%);
+  border-radius: 50%; background: #040c15; border: 1px solid rgba(0,212,255,0.45);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+}
+.ab-id-clip::after {
+  content: ''; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 2px;
+  border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(0,212,255,0.7), transparent);
+}
+
+.ab-id-card {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.2, 0.75, 0.2, 1);
+  border-radius: 18px;
+  will-change: transform;
+}
+.ab-id-badge.ab-id-flipped .ab-id-card { transform: rotateY(180deg); }
+
+.ab-id-face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(0,212,255,0.32);
+  background-color: #081321;
+  background-image:
+    radial-gradient(120% 80% at 15% 0%, rgba(0,212,255,0.18), transparent 55%),
+    radial-gradient(90% 70% at 100% 100%, rgba(0,212,255,0.10), transparent 60%),
+    linear-gradient(155deg, rgba(16,38,58,0.96), rgba(6,14,25,0.98) 55%, rgba(8,24,38,0.98));
+  box-shadow: 0 18px 36px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.04), 0 0 24px rgba(0,212,255,0.08);
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  color: #F0F4FF;
+  transition: border-color 0.25s ease;
+}
+.ab-id-face::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.75), transparent 62%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.75), transparent 62%);
+}
+.ab-id-face::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 28%, rgba(0,212,255,0.10) 42%, rgba(255,255,255,0.08) 50%, transparent 62%);
+}
+.ab-id-face > * { position: relative; z-index: 1; }
+
+/* ---- FRONT: photo is the hero; only name + role below ---- */
+.ab-id-front .ab-id-photo {
+  position: absolute; inset: 0; z-index: 0;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 45%;
+  border-radius: 0; background: #0c1d2e;
+  pointer-events: none; -webkit-user-drag: none;
+}
+.ab-id-front-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0,212,255,0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(5,14,26,0) 0%, rgba(5,14,26,0.02) 34%, rgba(5,14,26,0.56) 60%, rgba(5,14,26,0.94) 84%, #050e1a 100%),
+    radial-gradient(120% 70% at 50% 104%, rgba(0,212,255,0.24), transparent 62%);
+}
+.ab-id-front::before {
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(0,212,255,0.16), transparent 18%),
+    linear-gradient(0deg, rgba(0,212,255,0.20), transparent 22%);
+  -webkit-mask-image: none; mask-image: none;
+  pointer-events: none;
+}
+.ab-id-front::after {
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 30%, rgba(0,212,255,0.13) 45%, rgba(255,255,255,0.10) 50%, transparent 61%);
+  pointer-events: none;
+}
+.ab-id-front-info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 13px 14px;
+}
+.ab-id-name {
+  display: flex; flex-direction: column;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  font-size: clamp(16px, 10cqw, 22px);
+  line-height: 1.02; letter-spacing: -0.015em; text-transform: uppercase;
+  color: #F5F9FF;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.65);
+}
+.ab-id-name-last {
+  color: #00D4FF;
+  text-shadow: 0 0 18px rgba(0,212,255,0.35), 0 2px 16px rgba(0,0,0,0.65);
+}
+.ab-id-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 8px;
+  font-size: clamp(7.5px, 4.2cqw, 9.5px);
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: #9fe9ff; line-height: 1.45;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.7);
+}
+
+/* ---- BACK: only 2 stats (experience + projects) ---- */
+.ab-id-back {
+  transform: rotateY(180deg);
+  padding: 18px 14px;
+  justify-content: center;
+}
+.ab-id-back-stats {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 12px;
+}
+.ab-id-back-stat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 15px 10px; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(0,212,255,0.13), rgba(0,212,255,0.035));
+  border: 1px solid rgba(0,212,255,0.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 0 22px rgba(0,212,255,0.07);
+}
+.ab-id-back-value {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700;
+  font-size: 38px;
+  font-size: clamp(36px, 21cqw, 46px);
+  line-height: 0.95; letter-spacing: -0.03em;
+  color: #00D4FF;
+  text-shadow: 0 0 22px rgba(0,212,255,0.5);
+}
+.ab-id-back-label {
+  font-family: 'JetBrains Mono', monospace; font-weight: 500;
+  font-size: 9px;
+  font-size: clamp(8px, 4.2cqw, 10px);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(240,244,255,0.82); text-align: center; line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-id-card, .ab-id-face { transition: none; }
+  .ab-id-badge { cursor: default; }
+}
 </style>
 </head>
 <body>
+
+<!-- General ambient video background -->
+<div class="site-bg" aria-hidden="true">
+  <video class="site-bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/media/motionsites-bg.mp4" type="video/mp4">
+  </video>
+  <div class="site-bg-scrim"></div>
+</div>
 
 <!-- Grid Background -->
 <div class="grid-bg"></div>
@@ -408,60 +1222,64 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 </button>
 
 <!-- Mobile Menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <button onclick="navigateTo('hero')">Home</button>
-  <button onclick="navigateTo('about')">About</button>
-  <button onclick="navigateTo('skills')">Skills</button>
-  <button onclick="navigateTo('projects')">Projects</button>
-  <button onclick="navigateTo('experience')">Experience</button>
-  <button onclick="navigateTo('education')">Education</button>
-  <button onclick="navigateTo('contact')">Contact</button>
-  <button onclick="closeMobileMenu()" class="text-teal mt-8 font-mono text-sm">[ Close ]</button>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+  <button type="button" onclick="navigateTo('hero')">Home</button>
+  <button type="button" onclick="navigateTo('about')">About</button>
+  <button type="button" onclick="navigateTo('skills')">Skills</button>
+  <button type="button" onclick="navigateTo('projects')">Projects</button>
+  <button type="button" onclick="navigateTo('experience')">Experience</button>
+  <button type="button" onclick="navigateTo('education')">Education</button>
+  <button type="button" onclick="navigateTo('contact')">Contact</button>
+  <a href="Flores%20CV.pdf" download class="mobile-resume">Resume</a>
+  <button type="button" onclick="closeMobileMenu()" class="mobile-close text-teal mt-4 font-mono text-sm">[ Close ]</button>
 </div>
 
 <!-- ===== NAVBAR ===== -->
-<nav class="fixed top-0 left-0 right-0 z-30 nav-blur" style="border-bottom:1px solid rgba(255,255,255,0.04);">
+<nav class="site-nav fixed top-0 left-0 right-0 z-30 nav-blur" style="border-bottom:1px solid rgba(255,255,255,0.04);">
   <div class="container-wide flex items-center justify-between h-16">
-    <button onclick="navigateTo('hero')" class="font-bold text-lg tracking-tight" style="background:none;border:none;color:#F0F4FF;cursor:pointer;font-family:inherit;">
+    <button type="button" onclick="navigateTo('hero')" class="font-bold text-lg tracking-tight" style="background:none;border:none;color:#F0F4FF;cursor:pointer;font-family:inherit;" aria-label="Back to top">
       <span class="text-teal">&lt;</span> SF <span class="text-teal">/&gt;</span>
     </button>
     <div class="hidden md:flex items-center gap-8">
-      <button onclick="navigateTo('hero')" class="nav-link">Home</button>
-      <button onclick="navigateTo('about')" class="nav-link">About</button>
-      <button onclick="navigateTo('skills')" class="nav-link">Skills</button>
-      <button onclick="navigateTo('projects')" class="nav-link">Projects</button>
-      <button onclick="navigateTo('experience')" class="nav-link">Experience</button>
-      <button onclick="navigateTo('contact')" class="nav-link">Contact</button>
+      <button type="button" onclick="navigateTo('hero')" class="nav-link">Home</button>
+      <button type="button" onclick="navigateTo('about')" class="nav-link">About</button>
+      <button type="button" onclick="navigateTo('skills')" class="nav-link">Skills</button>
+      <button type="button" onclick="navigateTo('projects')" class="nav-link">Projects</button>
+      <button type="button" onclick="navigateTo('experience')" class="nav-link">Experience</button>
+      <button type="button" onclick="navigateTo('contact')" class="nav-link">Contact</button>
     </div>
     <div class="flex items-center gap-3">
       <a href="Flores%20CV.pdf" download class="btn btn-primary text-sm !py-2 !px-4 hidden sm:inline-flex">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Resume
       </a>
-      <button onclick="toggleMobileMenu()" class="md:hidden text-white p-2" aria-label="Toggle menu">
-        <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <button type="button" id="menuToggle" onclick="toggleMobileMenu()" class="md:hidden text-white p-2 -mr-2" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
+        <svg id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </div>
 </nav>
 
 <!-- ===== HERO ===== -->
-<section id="hero" class="hero-section" style="padding-top:6rem;">
-  <div class="container-wide w-full flex flex-col lg:flex-row items-center justify-between gap-12 z-10">
-    <div class="flex-1 max-w-2xl">
-      <p class="font-mono text-teal text-sm mb-4 tracking-widest">
-        <span class="text-gray-500">//</span> hello.world
-      </p>
-      <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight mb-4">
-        Steven Shawn <span class="text-teal">Flores D.</span>
+<section id="hero" class="hero-section">
+  <div id="pfs-scene" class="pfs-scene" aria-hidden="true"></div>
+  <div class="container-wide w-full flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-10 lg:gap-12 z-10">
+    <div class="flex-1 w-full min-w-0 max-w-2xl">
+      <div class="hero-kicker">
+        <span class="hero-kicker-dot"></span>
+        <span class="hero-kicker-label">Available for work</span>
+        <span class="hero-kicker-mono">// hello.world</span>
+      </div>
+      <h1 class="text-[2rem] sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.02] sm:leading-[0.95] tracking-tight uppercase mb-4 name3d">
+        <span class="name3d-inner"><span class="name3d-white">Steven Shawn</span> <span class="text-teal name3d-pop">Flores D.</span></span>
       </h1>
-      <div class="text-xl md:text-2xl text-gray-300 mb-2 h-8" aria-live="polite">
+      <div class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-2 min-h-8" aria-live="polite">
         <span id="typewriter" class="typewriter-cursor"></span>
       </div>
       <p class="text-base md:text-lg text-gray-400 mb-8 max-w-lg leading-relaxed">
         From the ground up — building systems that keep operations flying.
       </p>
-      <div class="flex flex-wrap gap-4">
+      <div class="flex flex-wrap gap-4 hero-cta">
         <button onclick="navigateTo('projects')" class="btn btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           View Work
@@ -483,393 +1301,159 @@ textarea.form-input { resize: vertical; min-height: 120px; }
         </a>
       </div>
     </div>
-    <div class="flex-shrink-0 relative">
-      <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden avatar-glow animate-float">
-        <img src="shawn%20cv%20pic.jpg" alt="Steven Shawn Flores" class="w-full h-full object-cover">
+    <div class="flex-shrink-0 relative max-w-full">
+      <div class="w-48 h-48 sm:w-56 sm:h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 max-w-full rounded-full overflow-hidden avatar-glow animate-float">
+        <img src="shawn%20cv%20pic.jpg" alt="Steven Shawn Flores" class="w-full h-full object-cover" width="320" height="320" decoding="async" fetchpriority="high">
       </div>
-      <div class="absolute -bottom-4 -right-4 glass px-4 py-2 rounded-full flex items-center gap-2 text-sm" style="border-color:rgba(0,212,255,0.2);">
+      <div class="absolute -bottom-3 right-0 sm:-bottom-4 sm:-right-4 glass px-4 py-2 rounded-full flex items-center gap-2 text-sm" style="border-color:rgba(0,212,255,0.2);">
         <span class="w-2 h-2 rounded-full bg-green-400" style="box-shadow:0 0 8px rgba(74,222,128,0.5);"></span>
         <span class="font-mono text-xs text-gray-300">Available</span>
       </div>
     </div>
   </div>
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce z-10" style="animation-duration:2s;">
-    <span class="font-mono text-xs text-gray-600">scroll</span>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal/50"><polyline points="6 9 12 15 18 9"/></svg>
+  <div class="hero-scroll-hint hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 animate-bounce z-10" style="animation-duration:2s;">
+    <span class="font-mono text-xs text-gray-500">scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal/70"><polyline points="6 9 12 15 18 9"/></svg>
   </div>
 </section>
 
 <!-- ===== ABOUT ===== -->
-<section id="about" class="section-py relative z-10" style="padding-top:6rem;">
+<section id="about" class="section-py relative z-10 about-section">
   <div class="container-wide">
-    <div class="reveal">
+    <div class="abr-item">
       <span class="section-label mb-4">About</span>
       <h2 class="text-3xl md:text-4xl font-bold mb-2">The person <span class="text-teal">behind the code</span></h2>
     </div>
     <div class="flex flex-col lg:flex-row gap-12 mt-10 items-start">
-      <div class="flex-1 reveal-left">
-        <p class="text-gray-300 text-lg leading-relaxed">
-          <strong class="text-white">CS</strong> grad from <strong class="text-teal">Cavite State University</strong>, currently an <strong class="text-white">IT Programmer</strong> at <strong class="text-white">PAGSS</strong> building ground handling systems for airport operations. Full-stack experience across <strong>Laravel</strong>, <strong>Vue 3</strong>, <strong>Android</strong>, and <strong>Django</strong> — focused on clean, reliable software that solves real operational problems.
-        </p>
-        <div class="flex flex-wrap gap-3 mt-8">
-          <span class="stat-pill"><span class="stat-dot"></span> 3 Companies</span>
-          <span class="stat-pill"><span class="stat-dot"></span> 5+ Projects</span>
-          <span class="stat-pill"><span class="stat-dot"></span> BSCS Graduate</span>
-          <span class="stat-pill"><span class="stat-dot"></span> PHP 8.x</span>
-        </div>
-        <a href="Flores%20CV.pdf" download class="btn btn-outline mt-8">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Resume
-        </a>
-      </div>
-      <div class="flex-shrink-0 reveal-right">
-        <div class="glass p-1 w-72" style="border-radius:20px;">
-          <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-teal/10 to-navy-600">
-            <div class="aspect-square flex items-center justify-center">
-              <div class="text-center p-8">
-                <div class="text-7xl mb-4">👨‍💻</div>
-                <div class="font-mono text-sm text-teal">steven@pagss:~$ <span class="text-white">whoami</span></div>
-                <div class="font-mono text-xs text-gray-400 mt-2">IT Programmer · PAGSS</div>
-                <div class="font-mono text-xs text-gray-500 mt-1">BSCS · Cavite State University</div>
+      <!-- ===== ABOUT HANGING ID BADGE (prefix: ab-id) — remove this whole block to undo ===== -->
+      <div class="ab-id-col">
+        <div class="ab-id-rig" id="abIdRig">
+          <span class="ab-id-anchor" aria-hidden="true"></span>
+          <svg class="ab-id-lanyard" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="abIdStrapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#143550"/>
+                <stop offset="1" stop-color="#0a1a2b"/>
+              </linearGradient>
+            </defs>
+            <path class="ab-id-lanyard-shadow" id="abIdLanyardShadow" d=""></path>
+            <path class="ab-id-lanyard-strap" id="abIdLanyardStrap" d=""></path>
+            <path class="ab-id-lanyard-stitch" id="abIdLanyardStitch" d=""></path>
+          </svg>
+          <div class="ab-id-badge" id="abIdBadge" role="button" tabindex="0" aria-pressed="false" aria-label="Interactive ID badge for Steven Shawn Flores D. Drag to swing, or press Enter or Space to flip.">
+            <span class="ab-id-clip" aria-hidden="true"></span>
+            <div class="ab-id-card">
+              <div class="ab-id-face ab-id-front" aria-hidden="false">
+                <img class="ab-id-photo" src="924158820_29412664598386562_7669379014987470223_n.jpg" onerror="this.onerror=null;this.src='shawn%20cv%20pic.jpg';" alt="Steven Shawn Flores D." width="956" height="960" draggable="false" decoding="async">
+                <span class="ab-id-front-shade" aria-hidden="true"></span>
+                <div class="ab-id-front-info">
+                  <span class="ab-id-name"><span class="ab-id-name-first">Steven Shawn</span> <span class="ab-id-name-last">Flores D.</span></span>
+                  <span class="ab-id-role">IT Programmer · Web Developer</span>
+                </div>
+              </div>
+              <div class="ab-id-face ab-id-back" aria-hidden="true">
+                <div class="ab-id-back-stats">
+                  <div class="ab-id-back-stat">
+                    <span class="ab-id-back-value">2</span>
+                    <span class="ab-id-back-label">Years Experience</span>
+                  </div>
+                  <div class="ab-id-back-stat">
+                    <span class="ab-id-back-value">5+</span>
+                    <span class="ab-id-back-label">Projects</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SKILLS ===== -->
-<section id="skills" class="section-py relative z-10">
-  <div class="container-wide">
-    <div class="reveal">
-      <span class="section-label mb-4">Skills</span>
-      <h2 class="text-3xl md:text-4xl font-bold mb-2">Tech <span class="text-teal">stack & tools</span></h2>
-      <p class="text-gray-400 mt-2 max-w-lg">Technologies I've worked with across backend, frontend, mobile, and DevOps.</p>
-    </div>
-
-    <div class="bento-grid mt-10">
-      <!-- Back-end -->
-      <div class="bento-card glass reveal glow-border" style="grid-column:span 1;">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">Back-end</h3>
+      <div class="flex-1">
+        <p class="text-gray-300 text-lg leading-relaxed abr-item">
+          <strong class="text-white">CS</strong> grad from <strong class="text-teal">Cavite State University</strong>, currently an <strong class="text-white">IT Programmer</strong> at <strong class="text-white">PAGSS</strong> building ground handling systems for airport operations. Full-stack experience across <strong>Laravel</strong>, <strong>Vue 3</strong>, <strong>Android</strong>, and <strong>Django</strong> — focused on clean, reliable software that solves real operational problems.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <span class="stat-pill abr-item"><span class="stat-dot"></span> 3 Companies</span>
+          <span class="stat-pill abr-item"><span class="stat-dot"></span> 5+ Projects</span>
+          <span class="stat-pill abr-item"><span class="stat-dot"></span> BSCS Graduate</span>
+          <span class="stat-pill abr-item"><span class="stat-dot"></span> PHP 8.x</span>
         </div>
-        <div class="flex flex-wrap gap-x-5 gap-y-4">
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-laravel-plain skill-icon-lg" style="color:#F9322C;"></i>
-            <span class="skill-name text-gray-400">Laravel PHP</span>
-            <span class="prof-badge prof-advanced">Advanced</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-codeigniter-plain skill-icon-lg" style="color:#EE4323;"></i>
-            <span class="skill-name text-gray-400">CodeIgniter 4</span>
-            <span class="prof-badge prof-familiar">Familiar</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-python-plain skill-icon-lg" style="color:#3776AB;"></i>
-            <span class="skill-name text-gray-400">Python Django</span>
-            <span class="prof-badge prof-familiar">Familiar</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-nodejs-plain skill-icon-lg" style="color:#339933;"></i>
-            <span class="skill-name text-gray-400">Node.js</span>
-            <span class="prof-badge prof-familiar">Familiar</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Front-end -->
-      <div class="bento-card glass reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">Front-end</h3>
-        </div>
-        <div class="flex flex-wrap gap-x-5 gap-y-4">
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-vuejs-plain skill-icon-lg" style="color:#4FC08D;"></i>
-            <span class="skill-name text-gray-400">Vue.js 3</span>
-            <span class="prof-badge prof-intermediate">Intermediate</span>
-          </div>
-
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-laravel-plain skill-icon-lg" style="color:#F9322C;"></i>
-            <span class="skill-name text-gray-400">Livewire</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-tailwindcss-plain skill-icon-lg" style="color:#06B6D4;"></i>
-            <span class="skill-name text-gray-400">Tailwind CSS</span>
-            <span class="prof-badge prof-advanced">Advanced</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-bootstrap-plain skill-icon-lg" style="color:#7952B3;"></i>
-            <span class="skill-name text-gray-400">Bootstrap</span>
-            <span class="prof-badge prof-advanced">Advanced</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-javascript-plain skill-icon-lg" style="color:#F7DF1E;"></i>
-            <span class="skill-name text-gray-400">HTML/CSS/JS</span>
-            <span class="prof-badge prof-advanced">Advanced</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mobile -->
-      <div class="bento-card glass reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">Mobile</h3>
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-android-plain skill-icon-lg" style="color:#3DDC84;"></i>
-            <span class="skill-name text-gray-400">Android Java</span>
-            <span class="prof-badge prof-familiar">Familiar</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-firebase-plain skill-icon-lg" style="color:#FFCA28;"></i>
-            <span class="skill-name text-gray-400">Firebase</span>
-            <span class="prof-badge prof-familiar">Basic</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Database -->
-      <div class="bento-card glass reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">Database</h3>
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-mysql-plain skill-icon-lg" style="color:#4479A1;"></i>
-            <span class="skill-name text-gray-400">MySQL</span>
-            <span class="prof-badge prof-intermediate">Intermediate</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-firebase-plain skill-icon-lg" style="color:#FFCA28;"></i>
-            <span class="skill-name text-gray-400">Firebase</span>
-            <span class="prof-badge prof-familiar">Basic</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- DevOps & Tools -->
-      <div class="bento-card glass reveal">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">DevOps & Tools</h3>
-        </div>
-        <div class="flex flex-wrap gap-4">
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-git-plain skill-icon-lg" style="color:#F05032;"></i>
-            <span class="skill-name text-gray-400">Git</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-github-original skill-icon-lg"></i>
-            <span class="skill-name text-gray-400">GitHub</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-bitbucket-original skill-icon-lg" style="color:#2684FF;"></i>
-            <span class="skill-name text-gray-400">Bitbucket</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <i class="devicon-docker-plain skill-icon-lg" style="color:#2496ED;"></i>
-            <span class="skill-name text-gray-400">Docker/K8s</span>
-            <span class="prof-badge prof-familiar">Familiar</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-2xl text-teal">📋</span>
-            <span class="skill-name text-gray-400">AdminLTE</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-2xl text-teal">📋</span>
-            <span class="skill-name text-gray-400">Filament</span>
-          </div>
-          <div class="flex flex-col items-center gap-1">
-            <span class="text-2xl text-teal">📋</span>
-            <span class="skill-name text-gray-400">Jira</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI & Other (spans 2) -->
-      <div class="bento-card glass reveal bento-span-2">
-        <div class="flex items-center gap-3 mb-5">
-          <div class="w-10 h-10 rounded-lg bg-teal/10 flex items-center justify-center text-teal">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 2-2 3-2 5h-4c0-2-2-3-2-5a4 4 0 0 1 4-4z"/><path d="M9 20v-2h6v2"/><path d="M12 18v-6"/></svg>
-          </div>
-          <h3 class="font-bold text-lg">AI & Other</h3>
-        </div>
-        <div class="flex flex-wrap gap-x-6 gap-y-3">
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> AI Chatbots</span>
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> AI Agents for Productivity</span>
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> REST API Integration</span>
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> Ajax</span>
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> VILT Stack (Vue + Inertia + Laravel)</span>
-          <span class="skill-name text-gray-300 flex items-center gap-2"><span class="text-teal">▹</span> Business Process Analysis</span>
-        </div>
+        <a href="Flores%20CV.pdf" download class="btn btn-outline mt-8 abr-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Resume
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROJECTS ===== -->
-<section id="projects" class="section-py relative z-10">
-  <div class="container-wide">
-    <div class="reveal">
-      <span class="section-label mb-4">Projects</span>
-      <h2 class="text-3xl md:text-4xl font-bold mb-2">Things I've <span class="text-teal">built</span></h2>
-      <p class="text-gray-400 mt-2 max-w-lg">Real-world applications from aviation operations to capstone projects.</p>
+<!-- ===== SKILLS (pinned scroll story) ===== -->
+<section id="skills" class="section-py relative z-10 pss-section">
+  <div class="pss-track" id="pss-track">
+    <div class="pss-stage" id="pss-stage">
+
+      <div class="pss-vignette" aria-hidden="true"></div>
+
+      <div class="pss-head">
+        <span class="section-label mb-4">Skills</span>
+        <h2 class="text-3xl md:text-4xl font-bold mb-2">Tech <span class="text-teal">stack &amp; tools</span></h2>
+        <p class="text-gray-400 mt-2 max-w-md">Technologies I've worked with across backend, frontend, mobile, and DevOps.</p>
+      </div>
+
+      <svg class="pss-ribbon" id="pss-ribbon" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pss-ribbon-base" id="pss-ribbon-base" d="M 90 540 C 125 513 230 377 300 380 C 370 383 440 573 510 560 C 580 547 650 303 720 300 C 790 297 860 553 930 540 C 1000 527 1105 273 1140 220"></path>
+        <path class="pss-ribbon-draw" id="pss-ribbon-draw" d="M 90 540 C 125 513 230 377 300 380 C 370 383 440 573 510 560 C 580 547 650 303 720 300 C 790 297 860 553 930 540 C 1000 527 1105 273 1140 220"></path>
+      </svg>
+
+      <div class="pss-plane" id="pss-plane" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M32 2 L37 22 L60 34 L60 40 L37 34 L36 50 L44 56 L44 60 L32 56 L20 60 L20 56 L28 50 L27 34 L4 40 L4 34 L27 22 Z" fill="#00D4FF"/></svg>
+      </div>
+
+      <ol class="pss-stops" id="pss-stops">
+        <li class="pss-stop" data-i="0"><span class="pss-stop-card"><span class="pss-stop-num">01</span><span class="pss-stop-title">Back-end</span><span class="pss-stop-tools">Laravel PHP &middot; CodeIgniter 4 &middot; Python Django &middot; Node.js</span></span></li>
+        <li class="pss-stop" data-i="1"><span class="pss-stop-card"><span class="pss-stop-num">02</span><span class="pss-stop-title">Front-end</span><span class="pss-stop-tools">Vue.js 3 &middot; Livewire &middot; Tailwind CSS &middot; Bootstrap &middot; HTML/CSS/JS</span></span></li>
+        <li class="pss-stop pss-stop--below" data-i="2"><span class="pss-stop-card"><span class="pss-stop-num">03</span><span class="pss-stop-title">Mobile</span><span class="pss-stop-tools">Android Java &middot; Firebase</span></span></li>
+        <li class="pss-stop" data-i="3"><span class="pss-stop-card"><span class="pss-stop-num">04</span><span class="pss-stop-title">Database</span><span class="pss-stop-tools">MySQL &middot; Firebase</span></span></li>
+        <li class="pss-stop pss-stop--below" data-i="4"><span class="pss-stop-card"><span class="pss-stop-num">05</span><span class="pss-stop-title">DevOps &amp; Tools</span><span class="pss-stop-tools">Git &middot; GitHub &middot; Bitbucket &middot; Docker/K8s &middot; AdminLTE &middot; Filament &middot; Jira</span></span></li>
+        <li class="pss-stop" data-i="5"><span class="pss-stop-card"><span class="pss-stop-num">06</span><span class="pss-stop-title">AI &amp; Other</span><span class="pss-stop-tools">AI Chatbots &middot; AI Agents for Productivity &middot; REST API Integration &middot; Ajax &middot; VILT Stack (Vue + Inertia + Laravel) &middot; Business Process Analysis</span></span></li>
+      </ol>
+
+      <div class="pss-meter" aria-live="polite">
+        <span class="pss-meter-nums"><span class="pss-meter-count" id="pss-count">01</span><span class="pss-meter-total">/06</span></span>
+        <span class="pss-meter-label" id="pss-current">Back-end</span>
+        <span class="pss-meter-track" aria-hidden="true"><span class="pss-meter-fill" id="pss-meter-fill"></span></span>
+      </div>
+
     </div>
+  </div>
 
-    <div class="grid md:grid-cols-2 gap-6 mt-10">
-      <!-- Project 1: Electronic Signature System Featured -->
-      <div class="glass project-card reveal glow-border">
-        <span class="featured-badge">★ Featured</span>
-        <div class="p-6 h-full flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">✍️</span>
-            <div>
-              <h3 class="text-xl font-bold">Electronic Signature System</h3>
-              <p class="text-xs font-mono text-teal">PAGSS · Internal</p>
-            </div>
-          </div>
-          <p class="text-gray-400 text-sm leading-relaxed flex-1">
-            Digital signature solution for airport ground handling operations at <strong>PAGSS</strong> — enabling paperless document workflows, secure e-signature capture, and audit trail tracking for internal administrative processes.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="tech-tag">Laravel 11</span>
-            <span class="tech-tag">PHP 8.x</span>
-            <span class="tech-tag">MySQL</span>
-            <span class="tech-tag">Tailwind CSS</span>
-            <span class="tech-tag">Git</span>
-          </div>
-          <div class="mt-5">
-            <span class="text-xs text-gray-500 italic">Private · PAGSS Internal System</span>
-          </div>
-        </div>
+</section>
+
+<!-- ===== PROJECTS (card-fan carousel) ===== -->
+<section id="projects" class="section-py relative z-10 pfc-section">
+  <div class="pfc-track" id="pfc-track">
+    <div class="pfc-stage" id="pfc-stage">
+
+      <div class="pfc-head">
+        <span class="section-label">Projects</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">Things I've <span class="text-teal">built</span></h2>
+        <p class="pfc-sub">Real-world applications from aviation operations to capstone projects.</p>
+        <div class="pfc-chips" id="pfc-chips" role="tablist" aria-label="Filter projects by client"></div>
       </div>
 
-      <!-- Project 2: Passenger Service Flight Management -->
-      <div class="glass project-card reveal">
-        <div class="p-6 h-full flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">✈️</span>
-            <div>
-              <h3 class="text-xl font-bold">Passenger Service Flight Management</h3>
-              <p class="text-xs font-mono text-teal">PAGSS · Internal</p>
-            </div>
-          </div>
-          <p class="text-gray-400 text-sm leading-relaxed flex-1">
-            Flight management system for tracking and managing passenger ground services at <strong>PAGSS</strong> — including flight schedules, service assignments, and real-time status updates for ground handling teams.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="tech-tag">Laravel 11</span>
-            <span class="tech-tag">PHP 8.x</span>
-            <span class="tech-tag">MySQL</span>
-            <span class="tech-tag">Tailwind CSS</span>
-            <span class="tech-tag">Git</span>
-          </div>
-          <div class="mt-5">
-            <span class="text-xs text-gray-500 italic">Private · PAGSS Internal System</span>
-          </div>
-        </div>
+      <div class="pfc-topcontrols">
+        <button class="pfc-arrow" id="pfc-prev" type="button" aria-label="Previous project">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="pfc-counter" aria-live="polite"><span id="pfc-cur">01</span><span class="pfc-sep"> / </span><span id="pfc-total">05</span></span>
+        <button class="pfc-arrow" id="pfc-next" type="button" aria-label="Next project">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
 
-      <!-- Project 2: Gym Management -->
-      <div class="glass project-card reveal">
-        <div class="p-6 h-full flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">💪</span>
-            <div>
-              <h3 class="text-xl font-bold">Gym Management System</h3>
-              <p class="text-xs font-mono text-teal">Pound for Pound Fitness · Capstone / Thesis</p>
-            </div>
-          </div>
-          <p class="text-gray-400 text-sm leading-relaxed flex-1">
-            Full-stack gym management system with custom workout hints and nutrition plan suggestions based on user body goals. Built as capstone thesis project. Features member management, session tracking, and goal-based recommendations.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="tech-tag">PHP</span>
-            <span class="tech-tag">JavaScript</span>
-            <span class="tech-tag">Ajax</span>
-            <span class="tech-tag">Bootstrap</span>
-            <span class="tech-tag">AdminLTE</span>
-          </div>
-          <div class="flex gap-3 mt-5">
-            <a href="https://github.com/heavydirtysoul123" target="_blank" rel="noopener noreferrer" class="tech-tag !bg-white/5 !text-gray-300 hover:!text-teal transition-colors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="inline mr-1"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              Source
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="pfc-deck" id="pfc-deck" aria-live="polite"></div>
 
-      <!-- Project 3: Task Monitoring System -->
-      <div class="glass project-card reveal">
-        <div class="p-6 h-full flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">🏗️</span>
-            <div>
-              <h3 class="text-xl font-bold">Task Monitoring System</h3>
-              <p class="text-xs font-mono text-teal">Melham Construction · OJT</p>
-            </div>
-          </div>
-          <p class="text-gray-400 text-sm leading-relaxed flex-1">
-            Backend enhancement of a task monitoring web application for a construction corporation. Built on <strong>CodeIgniter 4</strong> — developed backend logic, contributed to frontend tasks, and improved data tracking workflows.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="tech-tag">CodeIgniter 4</span>
-            <span class="tech-tag">PHP</span>
-            <span class="tech-tag">MySQL</span>
-            <span class="tech-tag">JavaScript</span>
-          </div>
-          <div class="mt-5">
-            <span class="text-xs text-gray-500 italic">OJT Project · Melham Construction</span>
-          </div>
-        </div>
-      </div>
+      <div class="pfc-dots" id="pfc-dots" role="tablist" aria-label="Project steps"></div>
 
-      <!-- Project 4: Android Apps -->
-      <div class="glass project-card reveal">
-        <div class="p-6 h-full flex flex-col">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="text-3xl">📱</span>
-            <div>
-              <h3 class="text-xl font-bold">Android Mobile Apps</h3>
-              <p class="text-xs font-mono text-teal">Mad Gaming Development</p>
-            </div>
-          </div>
-          <p class="text-gray-400 text-sm leading-relaxed flex-1">
-            Multiple Android applications built in <strong>Java</strong> and deployed across <strong>5 app stores</strong> — Google Play, Amazon Appstore, Samsung Galaxy Store, and more. Integrated third-party APIs, in-app analytics, and Firebase for hosting backend landing pages.
-          </p>
-          <div class="flex flex-wrap gap-2 mt-4">
-            <span class="tech-tag">Android Java</span>
-            <span class="tech-tag">Firebase</span>
-            <span class="tech-tag">Google Play</span>
-            <span class="tech-tag">REST APIs</span>
-            <span class="tech-tag">HTML/CSS/JS</span>
-          </div>
-          <div class="flex gap-3 mt-5">
-            <a href="https://github.com/heavydirtysoul123" target="_blank" rel="noopener noreferrer" class="tech-tag !bg-white/5 !text-gray-300 hover:!text-teal transition-colors">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="inline mr-1"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              Source
-            </a>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -893,7 +1477,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
                 <h3 class="text-lg font-bold">IT Programmer / Web Developer</h3>
                 <p class="text-teal font-mono text-sm">PAGSS — Philippine Airport Ground Support Solutions</p>
               </div>
-              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">Oct 2025 — Present</span>
+              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap self-start">Oct 2025 — Present</span>
             </div>
             <ul class="space-y-2 text-gray-400 text-sm">
               <li class="flex gap-2"><span class="text-teal mt-1 shrink-0">▹</span><span>Cater ground handling solutions — from tracking equipment inventories to building back-office admin internal systems</span></li>
@@ -920,7 +1504,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
                 <h3 class="text-lg font-bold">Web Developer Intern</h3>
                 <p class="text-teal font-mono text-sm">Valenin IT Solution and Services</p>
               </div>
-              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">Sep 2024 — Jan 2025</span>
+              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap self-start">Sep 2024 — Jan 2025</span>
             </div>
             <ul class="space-y-2 text-gray-400 text-sm">
               <li class="flex gap-2"><span class="text-teal mt-1 shrink-0">▹</span><span>Built application modules using Laravel 11 + Vue 3 (VILT Stack — Vue, Inertia, Laravel)</span></li>
@@ -948,7 +1532,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
                 <h3 class="text-lg font-bold">Junior Mobile Developer</h3>
                 <p class="text-teal font-mono text-sm">Mad Gaming Development</p>
               </div>
-              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">Nov 2023 — Jun 2024</span>
+              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap self-start">Nov 2023 — Jun 2024</span>
             </div>
             <ul class="space-y-2 text-gray-400 text-sm">
               <li class="flex gap-2"><span class="text-teal mt-1 shrink-0">▹</span><span>Built Android applications in Java and deployed to Google Play, Amazon Appstore, Samsung Galaxy Store, and Xiaomi GetApps</span></li>
@@ -975,7 +1559,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
                 <h3 class="text-lg font-bold">Freelance Developer / Business Analyst</h3>
                 <p class="text-teal font-mono text-sm">Dev X (Freelance)</p>
               </div>
-              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">Freelance</span>
+              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap self-start">Freelance</span>
             </div>
             <ul class="space-y-2 text-gray-400 text-sm">
               <li class="flex gap-2"><span class="text-teal mt-1 shrink-0">▹</span><span>Gathered client requirements and performed business process analysis</span></li>
@@ -1000,7 +1584,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
                 <h3 class="text-lg font-bold">Backend Developer (OJT)</h3>
                 <p class="text-teal font-mono text-sm">Melham Construction Corporation</p>
               </div>
-              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap">OJT</span>
+              <span class="text-xs font-mono text-gray-500 bg-white/5 px-3 py-1 rounded-full whitespace-nowrap self-start">OJT</span>
             </div>
             <ul class="space-y-2 text-gray-400 text-sm">
               <li class="flex gap-2"><span class="text-teal mt-1 shrink-0">▹</span><span>Continued development of a Task Monitoring System built on CodeIgniter 4</span></li>
@@ -1029,9 +1613,9 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 
     <div class="grid md:grid-cols-2 gap-6 mt-10">
       <div class="reveal-left">
-        <div class="glass p-6 flex gap-5 items-start h-full">
+        <div class="glass p-6 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start h-full">
           <div class="w-14 h-14 rounded-xl bg-teal/10 flex items-center justify-center text-2xl flex-shrink-0">🎓</div>
-          <div>
+          <div class="min-w-0">
             <h3 class="text-lg font-bold">BS Computer Science</h3>
             <p class="text-teal font-mono text-sm">Cavite State University — Bacoor Campus</p>
             <p class="text-gray-500 text-xs mt-1">2019 — 2023</p>
@@ -1042,9 +1626,9 @@ textarea.form-input { resize: vertical; min-height: 120px; }
         </div>
       </div>
       <div class="reveal-right">
-        <div class="glass p-6 flex gap-5 items-start h-full">
+        <div class="glass p-6 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start h-full">
           <div class="w-14 h-14 rounded-xl bg-teal/10 flex items-center justify-center text-2xl flex-shrink-0">🏫</div>
-          <div>
+          <div class="min-w-0">
             <h3 class="text-lg font-bold">ICT Strand (Senior High School)</h3>
             <p class="text-teal font-mono text-sm">Saint Jude College</p>
             <p class="text-gray-500 text-xs mt-1">2017 — 2019</p>
@@ -1067,16 +1651,16 @@ textarea.form-input { resize: vertical; min-height: 120px; }
       <p class="text-gray-400 mt-2 max-w-lg">Have a project, opportunity, or just want to say hi? Drop me a message.</p>
     </div>
 
-    <div class="flex flex-col lg:flex-row gap-12 mt-10">
-      <div class="flex-1 reveal-left">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 mt-10">
+      <div class="flex-1 min-w-0 reveal-left">
         <form id="contactForm" class="space-y-5">
           <div>
             <label for="name" class="block text-sm font-medium text-gray-300 mb-1.5 font-mono">Name</label>
-            <input type="text" id="name" name="name" required placeholder="Your name" class="form-input">
+            <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" class="form-input">
           </div>
           <div>
             <label for="email" class="block text-sm font-medium text-gray-300 mb-1.5 font-mono">Email</label>
-            <input type="email" id="email" name="email" required placeholder="your@email.com" class="form-input">
+            <input type="email" id="email" name="email" required placeholder="your@email.com" autocomplete="email" autocapitalize="off" spellcheck="false" class="form-input">
           </div>
           <div>
             <label for="message" class="block text-sm font-medium text-gray-300 mb-1.5 font-mono">Message</label>
@@ -1089,27 +1673,27 @@ textarea.form-input { resize: vertical; min-height: 120px; }
           <p id="formStatus" class="text-sm text-center font-mono hidden"></p>
         </form>
       </div>
-      <div class="lg:w-80 reveal-right">
-        <div class="glass p-6 space-y-6">
+      <div class="lg:w-96 w-full min-w-0 reveal-right">
+        <div class="glass p-5 sm:p-6 space-y-6">
           <h3 class="font-bold text-lg">Other ways to reach me</h3>
           <div class="space-y-4">
-            <a href="https://github.com/heavydirtysoul123" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-gray-400 hover:text-teal transition-colors">
-              <div class="social-link !w-10 !h-10">
+            <a href="https://github.com/heavydirtysoul123" target="_blank" rel="noopener noreferrer" class="contact-link flex items-center gap-2 sm:gap-3 text-gray-400 hover:text-teal transition-colors">
+              <div class="social-link !w-9 !h-9 sm:!w-10 sm:!h-10">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
               </div>
-              <span class="font-mono text-sm">github.com/heavydirtysoul123</span>
+              <span class="font-mono text-xs sm:text-sm lg:text-[13px]">github.com/<wbr>heavydirtysoul123</span>
             </a>
-            <a href="https://linkedin.com/in/steven-shawn-flores-2460a3287" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-gray-400 hover:text-teal transition-colors">
-              <div class="social-link !w-10 !h-10">
+            <a href="https://linkedin.com/in/steven-shawn-flores-2460a3287" target="_blank" rel="noopener noreferrer" class="contact-link flex items-center gap-2 sm:gap-3 text-gray-400 hover:text-teal transition-colors">
+              <div class="social-link !w-9 !h-9 sm:!w-10 sm:!h-10">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               </div>
-              <span class="font-mono text-sm">linkedin.com/in/steven-shawn-flores</span>
+              <span class="font-mono text-xs sm:text-sm lg:text-[13px]">linkedin.com/in/<wbr>steven-shawn-flores</span>
             </a>
-            <a href="mailto:shawnflores9876@gmail.com" class="flex items-center gap-3 text-gray-400 hover:text-teal transition-colors">
-              <div class="social-link !w-10 !h-10">
+            <a href="mailto:shawnflores9876@gmail.com" class="contact-link flex items-center gap-2 sm:gap-3 text-gray-400 hover:text-teal transition-colors">
+              <div class="social-link !w-9 !h-9 sm:!w-10 sm:!h-10">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
-              <span class="font-mono text-sm">shawnflores9876@gmail.com</span>
+              <span class="font-mono text-xs sm:text-sm lg:text-[13px]">shawnflores9876<wbr>@gmail.com</span>
             </a>
           </div>
         </div>
@@ -1124,7 +1708,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
     <p class="text-gray-500 text-sm text-center md:text-left">
       &copy; <span id="year"></span> Steven Shawn Flores D. · Built with Laravel mindset, deployed on GitHub Pages.
     </p>
-    <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center justify-center gap-4">
       <a href="https://github.com/heavydirtysoul123" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-teal transition-colors" aria-label="GitHub">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
       </a>
@@ -1134,7 +1718,7 @@ textarea.form-input { resize: vertical; min-height: 120px; }
       <a href="mailto:shawnflores9876@gmail.com" class="text-gray-500 hover:text-teal transition-colors" aria-label="Email">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
       </a>
-      <button onclick="navigateTo('hero')" class="btn-outline !py-1.5 !px-3 text-xs font-mono" aria-label="Back to top">↑ Top</button>
+      <button type="button" onclick="navigateTo('hero')" class="btn btn-outline !py-1.5 !px-3 !text-xs font-mono" aria-label="Back to top">↑ Top</button>
     </div>
   </div>
 </footer>
@@ -1143,12 +1727,16 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 <script>
 // ----- Typewriter -----
 const words = ['IT Programmer', 'Laravel Developer', 'Web Developer', 'Airport Systems Builder'];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const typewriterEl = document.getElementById('typewriter');
 let wordIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
-const typewriterEl = document.getElementById('typewriter');
+let typeTimer = null;
+let typing = false;
 
 function typeEffect() {
+  if (!typing) return;
   const currentWord = words[wordIndex];
   if (isDeleting) {
     typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
@@ -1160,42 +1748,84 @@ function typeEffect() {
   let delay = isDeleting ? 40 : 80;
   if (!isDeleting && charIndex === currentWord.length) { delay = 2000; isDeleting = true; }
   else if (isDeleting && charIndex === 0) { isDeleting = false; wordIndex = (wordIndex + 1) % words.length; delay = 500; }
-  setTimeout(typeEffect, delay);
+  typeTimer = setTimeout(typeEffect, delay);
 }
-typeEffect();
+
+function syncTypewriter() {
+  if (reduceMotion.matches) {
+    typing = false;
+    clearTimeout(typeTimer);
+    typewriterEl.textContent = words[0];
+    typewriterEl.classList.remove('typewriter-cursor');
+    return;
+  }
+  if (!typing) {
+    typing = true;
+    wordIndex = 0; charIndex = 0; isDeleting = false;
+    typewriterEl.textContent = '';
+    typewriterEl.classList.add('typewriter-cursor');
+    typeEffect();
+  }
+}
+syncTypewriter();
+if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncTypewriter);
+else if (reduceMotion.addListener) reduceMotion.addListener(syncTypewriter);
+
+// ----- Mobile Menu -----
+const mobileMenu = document.getElementById('mobileMenu');
+const menuToggle = document.getElementById('menuToggle');
+
+function setMobileMenu(open) {
+  if (!mobileMenu) return;
+  mobileMenu.classList.toggle('open', open);
+  mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+  if (menuToggle) {
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  document.body.classList.toggle('menu-open', open);
+  document.documentElement.classList.toggle('menu-open', open);
+}
+function toggleMobileMenu() { setMobileMenu(!mobileMenu.classList.contains('open')); }
+function closeMobileMenu() { setMobileMenu(false); }
+
+// Close the menu if the viewport grows to desktop size or the device rotates
+window.addEventListener('resize', () => { if (window.innerWidth >= 768) closeMobileMenu(); });
 
 // ----- Navigation -----
 function navigateTo(sectionId) {
+  closeMobileMenu();
   const el = document.getElementById(sectionId);
   if (el) {
-    const top = el.getBoundingClientRect().top + window.pageYOffset - 80;
-    window.scrollTo({ top, behavior: 'smooth' });
+    const nav = document.querySelector('nav');
+    const offset = (nav ? nav.getBoundingClientRect().height : 64) + 12;
+    const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   }
-  closeMobileMenu();
 }
 
-function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-function closeMobileMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
-
 // ----- Scroll Reveal -----
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('active'); revealObserver.unobserve(entry.target); }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('active'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add('active'));
+}
 
-// ----- Back to Top -----
+// ----- Back to Top & Active Nav Link -----
 const backToTop = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-  backToTop.classList.toggle('visible', window.pageYOffset > 400);
-});
-backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-// ----- Active Nav Link -----
 const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
 const navLinks = document.querySelectorAll('.nav-link');
-window.addEventListener('scroll', () => {
+let scrollTicking = false;
+function onScrollFrame() {
+  scrollTicking = false;
+  const y = window.pageYOffset;
+  if (backToTop) backToTop.classList.toggle('visible', y > 400);
   let current = 'hero';
   sections.forEach(id => {
     const el = document.getElementById(id);
@@ -1205,12 +1835,19 @@ window.addEventListener('scroll', () => {
     const text = link.textContent.toLowerCase();
     link.classList.toggle('active', text === current || (current === 'hero' && text === 'home'));
   });
-});
+}
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFrame); }
+}, { passive: true });
+onScrollFrame();
+if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
 
 // ----- Floating Particles -----
 function createParticles() {
   const container = document.getElementById('particles');
-  for (let i = 0; i < 15; i++) {
+  if (!container || reduceMotion.matches) return;
+  const count = window.innerWidth < 768 ? 8 : 15;
+  for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
     const size = Math.random() * 3 + 1;
@@ -1223,6 +1860,14 @@ function createParticles() {
   }
 }
 createParticles();
+if (reduceMotion.addEventListener) {
+  reduceMotion.addEventListener('change', () => {
+    const container = document.getElementById('particles');
+    if (!container) return;
+    if (reduceMotion.matches) container.innerHTML = '';
+    else if (!container.children.length) createParticles();
+  });
+}
 
 // ----- Form (Formspree) -----
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
@@ -1258,5 +1903,272 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // ----- Keyboard -----
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
 </script>
+
+<!-- ===== HERO PARALLAX FOCUS SCENE (prefix: pfs) — remove this whole block to undo ===== -->
+<script>
+(function () {
+  'use strict';
+
+  var hero  = document.getElementById('hero');
+  var scene = document.getElementById('pfs-scene');
+  if (!hero || !scene) return;
+
+  // ---- Layer manifest -----------------------------------------------------
+  // Swap `src` with your transparent cut-outs. `depth` 0 = far, 1 = near.
+  // Order = back-to-front (last item sits in front).
+  var LAYERS = [
+    { src: 'assets/hero-layers/pfs-layer-01.svg', depth: 0.12, opacity: 0.95 },
+    { src: 'assets/hero-layers/pfs-layer-02.svg', depth: 0.28, opacity: 0.95 },
+    { src: 'assets/hero-layers/pfs-layer-03.svg', depth: 0.50, opacity: 0.95, spin: true },
+    { src: 'assets/hero-layers/pfs-layer-04.svg', depth: 0.80, opacity: 0.90 }
+  ];
+
+  // ---- Tuning -------------------------------------------------------------
+  var MAX_SHIFT    = 26;    // px of mouse-parallax travel at depth = 1
+  var DRIFT        = 10;    // px of idle drift at depth = 1
+  var SCROLL_ZOOM  = 0.08;  // gentle push-in: scale 1 -> 1.08
+  var SCROLL_LIFT  = 26;    // px near-layers rise over full hero scroll
+  var EASE         = 7;     // higher = snappier pointer easing
+  var IDLE_DELAY   = 1200;  // ms of stillness before idle drift ramps in
+  var BLEED        = 0.08;  // must match CSS inset:-8%
+  var FOCUS_ALPHA  = 40;    // alpha threshold for "layer under cursor"
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var layers = [];
+  var running = false, rafId = 0, lastT = 0, visible = true;
+  var target = { x: 0, y: 0 }, smooth = { x: 0, y: 0 };
+  var lastMove = 0, moved = false, focused = -1;
+
+  // ---- Build layer DOM ----------------------------------------------------
+  LAYERS.forEach(function (cfg, i) {
+    var el = document.createElement('div');
+    el.className = 'pfs-layer';
+    el.style.zIndex = String(i + 1);
+    el.style.opacity = (cfg.opacity != null ? cfg.opacity : 1);
+
+    var img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.draggable = false;
+    if (cfg.spin) img.className = 'pfs-sweep-img';
+    img.src = cfg.src;
+    el.appendChild(img);
+    scene.appendChild(el);
+
+    var layer = { el: el, depth: cfg.depth, img: img, sampler: null };
+    layers.push(layer);
+    img.addEventListener('load', function () { buildSampler(layer); }, { once: true });
+  });
+
+  // Capture each layer's alpha once, for "layer under cursor" hit-testing.
+  function buildSampler(layer) {
+    try {
+      var iw = layer.img.naturalWidth || 16;
+      var ih = layer.img.naturalHeight || 10;
+      var sw = Math.min(320, iw);
+      var sh = Math.max(1, Math.round(sw * ih / iw));
+      var c = document.createElement('canvas');
+      c.width = sw; c.height = sh;
+      var ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(layer.img, 0, 0, sw, sh);
+      layer.sampler = { data: ctx.getImageData(0, 0, sw, sh).data, w: sw, h: sh, iw: iw, ih: ih };
+    } catch (e) {
+      layer.sampler = null; // tainted/unsupported -> focus falls back to all-sharp
+    }
+  }
+
+  // ---- Focus (camera focus pull) -----------------------------------------
+  function hitTest(cx, cy, rect) {
+    var W = rect.width, H = rect.height;
+    for (var i = layers.length - 1; i >= 0; i--) {
+      var s = layers[i].sampler;
+      if (!s) continue;
+      var lw = W * (1 + BLEED * 2), lh = H * (1 + BLEED * 2);
+      var ox = -W * BLEED, oy = -H * BLEED;
+      var lx = cx - ox, ly = cy - oy;
+      if (lx < 0 || ly < 0 || lx > lw || ly > lh) continue;
+      var sc = Math.max(lw / s.iw, lh / s.ih);   // object-fit: cover
+      var dx = (lw - s.iw * sc) * 0.72, dy = (lh - s.ih * sc) * 0.50; // matches object-position
+      var ix = (lx - dx) / sc, iy = (ly - dy) / sc;
+      var sx = Math.floor(ix / s.iw * s.w), sy = Math.floor(iy / s.ih * s.h);
+      if (sx < 0 || sy < 0 || sx >= s.w || sy >= s.h) continue;
+      if (s.data[(sy * s.w + sx) * 4 + 3] > FOCUS_ALPHA) return i;
+    }
+    return -1;
+  }
+
+  function setFocus(index) {
+    if (index === focused) return;
+    focused = index;
+    scene.classList.toggle('pfs-has-focus', index >= 0);
+    for (var i = 0; i < layers.length; i++) {
+      layers[i].el.classList.toggle('pfs-focused', i === index);
+    }
+  }
+
+  function focusAt(clientX, clientY) {
+    var r = scene.getBoundingClientRect();
+    setFocus(hitTest(clientX - r.left, clientY - r.top, r));
+  }
+
+  // ---- Pointer / touch ----------------------------------------------------
+  function onMove(e) {
+    if (reduce.matches) return;
+    var r = scene.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width * 2 - 1;
+    var ny = (e.clientY - r.top) / r.height * 2 - 1;
+    target.x = Math.max(-1, Math.min(1, nx));
+    target.y = Math.max(-1, Math.min(1, ny));
+    lastMove = performance.now(); moved = true;
+    if (e.pointerType !== 'touch') focusAt(e.clientX, e.clientY);
+  }
+
+  function onLeave() {
+    target.x = 0; target.y = 0;
+    setFocus(-1);
+  }
+
+  var touchStart = null;
+  function onDown(e) {
+    if (reduce.matches || e.pointerType !== 'touch') return;
+    if (e.target.closest && e.target.closest('a,button,input,textarea,select,label,[role="button"]')) return;
+    touchStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+  }
+  function onUp(e) {
+    if (e.pointerType !== 'touch' || !touchStart) return;
+    var d = Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y);
+    var quick = performance.now() - touchStart.t < 450;
+    touchStart = null;
+    if (d < 10 && quick) focusAt(e.clientX, e.clientY); // tap to focus
+    else setFocus(-1);                                  // drag: all sharp
+  }
+
+  // ---- Animation loop -----------------------------------------------------
+  function frame(t) {
+    if (!running) return;
+    var dt = lastT ? Math.min(64, t - lastT) : 16;
+    lastT = t;
+
+    var k = 1 - Math.exp(-EASE * dt / 1000);
+    smooth.x += (target.x - smooth.x) * k;
+    smooth.y += (target.y - smooth.y) * k;
+
+    var idle = moved ? Math.min(1, Math.max(0, (t - lastMove - IDLE_DELAY) / 800)) : 1;
+
+    var hr = hero.getBoundingClientRect();
+    var progress = Math.max(0, Math.min(1, -hr.top / (hr.height || 1)));
+    var zoom = 1 + progress * SCROLL_ZOOM;
+    var time = t / 1000;
+
+    for (var i = 0; i < layers.length; i++) {
+      var d = layers[i].depth, ph = i * 1.7;
+      var driftX = Math.sin(time * 0.50 + ph) * DRIFT * d * idle;
+      var driftY = Math.cos(time * 0.43 + ph * 1.3) * DRIFT * d * idle;
+      var x = smooth.x * MAX_SHIFT * d + driftX;
+      var y = smooth.y * MAX_SHIFT * d + driftY - progress * SCROLL_LIFT * d;
+      layers[i].el.style.transform =
+        'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + zoom.toFixed(4) + ')';
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    if (running || reduce.matches || !visible || document.hidden) return;
+    running = true; lastT = 0;
+    rafId = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  // Pause when the hero is off-screen (also pauses the radar sweep).
+  function syncActive() {
+    var on = visible && !document.hidden && !reduce.matches;
+    scene.classList.toggle('pfs-active', on);
+    if (on) start(); else stop();
+  }
+
+  new IntersectionObserver(function (entries) {
+    visible = entries[0].isIntersecting;
+    syncActive();
+  }, { threshold: 0 }).observe(hero);
+
+  document.addEventListener('visibilitychange', syncActive);
+
+  hero.style.touchAction = 'pan-y pinch-zoom'; // allow vertical page scroll and pinch-zoom while reading horizontal drags
+  hero.addEventListener('pointermove', onMove, { passive: true });
+  hero.addEventListener('pointerleave', onLeave, { passive: true });
+  hero.addEventListener('pointerdown', onDown, { passive: true });
+  hero.addEventListener('pointerup', onUp, { passive: true });
+  hero.addEventListener('pointercancel', function () { touchStart = null; }, { passive: true });
+
+  reduce.addEventListener('change', function () {
+    if (reduce.matches) {
+      setFocus(-1);
+      layers.forEach(function (L) { L.el.style.transform = ''; });
+    }
+    syncActive();
+  });
+
+  // Static for prefers-reduced-motion; otherwise animate.
+  syncActive();
+})();
+</script>
+
+<!-- ===== SKILLS PINNED SCROLL STORY (prefix: pss) — remove this block to undo ===== -->
+<script src="assets/skills-story/pss-story.js"></script>
+
+<!-- ===== HERO NAME 3D CURSOR TILT (prefix: name3d) — remove this block to undo ===== -->
+<script src="assets/hero-name3d.js"></script>
+
+<!-- ===== ABOUT GENTLE REVEAL (prefix: abr) — remove this block to undo ===== -->
+<script>
+(function () {
+  var about = document.getElementById('about');
+  if (!about) return;
+  var items = Array.prototype.slice.call(about.querySelectorAll('.abr-item'));
+  if (!items.length) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var shown = false;
+
+  function cleanup() {
+    for (var i = 0; i < items.length; i++) {
+      items[i].style.transitionDelay = '';
+      items[i].classList.remove('abr-item', 'abr-in');
+    }
+  }
+
+  function show() {
+    if (shown) return;
+    shown = true;
+    for (var i = 0; i < items.length; i++) {
+      items[i].style.transitionDelay = (i * 90) + 'ms';
+      items[i].classList.add('abr-in');
+    }
+    // restore natural styles once the gentle stagger has finished
+    setTimeout(cleanup, (items.length - 1) * 90 + 1000);
+  }
+
+  if (reduce.matches) { show(); return; }
+
+  var io = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { show(); io.disconnect(); }
+  }, { threshold: 0.15 });
+  io.observe(about);
+
+  reduce.addEventListener('change', function () {
+    if (reduce.matches) { if (io) io.disconnect(); show(); }
+  });
+})();
+</script>
+
+<!-- ===== PROJECTS CARD-FAN CAROUSEL (prefix: pfc) — remove this block to undo ===== -->
+<script src="assets/projects-fan.js"></script>
+
+<!-- ===== ABOUT HANGING ID BADGE (prefix: ab-id) — remove this line + assets/about-id-badge.js to undo ===== -->
+<script src="assets/about-id-badge.js"></script>
 </body>
 </html>

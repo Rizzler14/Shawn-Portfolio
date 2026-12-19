@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="pfsBokA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#33DDFF" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#00A8CC" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pfsBokB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="1480" cy="790" r="210" fill="url(#pfsBokB)" opacity="0.85"/>
+  <circle cx="1340" cy="250" r="95" fill="url(#pfsBokA)"/>
+  <circle cx="1580" cy="470" r="140" fill="url(#pfsBokB)"/>
+  <circle cx="1230" cy="930" r="120" fill="url(#pfsBokA)" opacity="0.7"/>
+  <circle cx="1120" cy="120" r="70" fill="url(#pfsBokB)" opacity="0.6"/>
+  <g fill="#33DDFF">
+    <circle cx="1500" cy="880" r="3" opacity="0.5"/>
+    <circle cx="1380" cy="940" r="2.6" opacity="0.42"/>
+    <circle cx="1260" cy="985" r="2.2" opacity="0.34"/>
+  </g>
+</svg>
