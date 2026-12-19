@@ -27,6 +27,7 @@ All notable changes to this portfolio are documented here.
   - Short viewports / landscape phones / narrow short tablets use static grids for Skills and Projects.
   - Projects cards size to available height; Skills has a compact header for short desktop windows.
   - Contact links wrap cleanly; timeline/education/footer adapt on narrow phones; back-to-top respects safe areas.
+- **Deployment fixes:** the GitHub Pages workflow no longer excludes `.git` from the publish payload (which broke `peaceiris/actions-gh-pages`), Pages is enabled on `gh-pages`, and canonical site URLs were updated to `https://rizzler14.github.io/Shawn-Portfolio/` after the GitHub account rename.
 - **ID badge stage:** dedicated wider desktop column, taller rig, longer lanyard (84px), larger drag/throw travel, and fixed-lane bounds.
 
 ### Fixed
